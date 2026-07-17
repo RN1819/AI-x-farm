@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>家庭菜園ゲーム v4</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-container">
+
+    <div class="top-hud-wrapper">
+        <div class="level-hud">
+            <div class="level-badge" id="player-level">Lv.0</div>
+            <div class="exp-container"><div id="exp-fill" class="exp-bar-fill"></div></div>
+        </div>
+        <div class="top-hud"><span id="item-display">🧪 0個</span></div>
+        <div class="top-hud"><span id="coin-display">🪙 0</span></div>
+        <button class="btn-open-shop" onclick="openShop()">🛒 ショップ</button>
+    </div>
+
+    <div class="mission-panel">
+        <h4>📋 今日のやること</h4>
+        <div class="mission-item" id="mission-water">💧 水やり (0 / 3)</div>
+        <div class="mission-item" id="mission-item">🧪 栄養剤 (0 / 1)</div>
+    </div>
+
+    <!-- 植物エリア（画像のみ。状態はパネル内へ移動） -->
+    <div class="plant-stage-area">
+        <img id="plant-visual" src="data:image/png;base64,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" alt="植物">
+    </div>
+
+    <div class="status-panel">
+        <div class="status-top">
+            <h3 id="plant-name-display">🫐 ブルーベリー栽培</h3>
+            <!-- ✅ 状態プレート：パネル内に移動し常に見える -->
+            <div id="plant-status">状態：種</div>
+        </div>
+
+        <div class="meter-container">
+            <div class="meter-label">
+                <span>水分量 (<span id="water-text-percent">30%</span>)</span>
+            </div>
+            <div class="meter-bar-bg"><div id="water-fill" class="meter-bar-fill" style="width:30%"></div></div>
+            <div id="water-status-msg"></div>
+        </div>
+
+        <!-- 根腐れインジケーター -->
+        <div id="root-rot-panel">
+            <div class="rr-header">
+                <span>🍂 根腐れ発生中！</span>
+                <span>深刻度: <span id="rr-severity">0</span>%</span>
+            </div>
+            <div class="rr-bar-bg"><div id="rr-bar-fill" class="rr-bar-fill"></div></div>
+            <div class="rr-desc">放置すると枯死します。対処ボタンを押してください。</div>
+        </div>
+
+        <div class="meter-container">
+            <div class="meter-label">
+                <span>成長度 (<span id="growth-text-percent">0%</span>)</span>
+                <span id="buff-badge" style="display:none;color:#ff9800;font-size:11px;font-weight:bold">🔥2倍中!</span>
+            </div>
+            <div class="meter-bar-bg"><div id="growth-fill" class="meter-bar-fill" style="width:0%"></div></div>
+        </div>
+    </div>
+
+    <div class="bottom-control-area">
+        <div id="action-left-zone"></div>
+        <div id="action-right-zone"></div>
+    </div>
+</div>
+
+<!-- 🛒 ショップモーダル -->
+<div id="shop-modal">
+    <div class="shop-box">
+        <div class="shop-header">
+            <h2>🛒 ショップ</h2>
+            <button class="btn-close-shop" onclick="closeShop()">✕</button>
+        </div>
+        <div class="shop-section-title">🧰 道具</div>
+        <div class="shop-items" id="shop-tools"></div>
+        <div class="shop-section-title">🌱 種 <span style="font-size:10px;color:#aaa;text-transform:none;letter-spacing:0">(※ 仮画像 / あとで差し替え可)</span></div>
+        <div class="shop-items" id="shop-seeds"></div>
+    </div>
+</div>
+<div id="notification-container"></div>
+<script src="js/script.js"></script>
+</body>
+</html>
